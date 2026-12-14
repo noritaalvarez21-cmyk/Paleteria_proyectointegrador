@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paletaria – Inspiración y teoría del color</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#00854A;--primary-hover:#006B3B;--on-primary:#fff;--navy:#12263F;--accent:#FFC72C;--on-accent:#12263F;--bg:#F5F7F4;--card:#fff;--text:#1E2A2F;--muted:#5A696F;--line:#D9E0DB;--foot-bg:#12263F;--foot-text:#E8EEF2;--icon:#12263F;--tint:rgba(255,199,44,.35);--soft:#E6F1EA;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--primary:#2FBF7A;--primary-hover:#4BD592;--on-primary:#0B1F17;--navy:#E8EEF2;--bg:#0F1B2A;--card:#16273B;--text:#E8EEF2;--muted:#9FB0BA;--line:#2A3E55;--foot-bg:#091320;--foot-text:#C9D5DD;--icon:#E8EEF2;--tint:rgba(255,199,44,.3);--soft:#13314A;color-scheme:dark}}
+:root[data-theme="dark"]{--primary:#2FBF7A;--primary-hover:#4BD592;--on-primary:#0B1F17;--navy:#E8EEF2;--bg:#0F1B2A;--card:#16273B;--text:#E8EEF2;--muted:#9FB0BA;--line:#2A3E55;--foot-bg:#091320;--foot-text:#C9D5DD;--icon:#E8EEF2;--tint:rgba(255,199,44,.3);--soft:#13314A;color-scheme:dark}
+html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 "Source Sans 3",system-ui,sans-serif;font-kerning:normal}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+h1,h2,h3,.btn,.brand{font-family:Poppins,system-ui,sans-serif;color:var(--navy)}
+svg.i{width:24px;height:24px;fill:none;stroke:var(--icon);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i .f{fill:var(--tint);stroke:none}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 32px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
+.dots{display:flex}.dots i{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:2px solid var(--card)}
+nav.main{display:flex;gap:24px}
+nav.main a{font:500 15px Poppins,sans-serif;letter-spacing:.02em;color:var(--text);text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+nav.main a[aria-current]{border-color:var(--accent)}nav.main a:hover{border-color:var(--primary)}
+.mini-search{display:flex;align-items:center;gap:8px;height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 14px;background:var(--bg);min-width:200px}
+.mini-search input{border:0;background:none;font:inherit;font-size:15px;color:var(--text);width:100%;outline:none}
+.shell{display:grid;grid-template-columns:272px 1fr;max-width:1360px;margin:0 auto}
+aside.side{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 64px);overflow:auto;padding:24px 16px 24px 32px;border-right:1px solid var(--line)}
+aside h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.tree summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:10px;font:500 15px Poppins,sans-serif;color:var(--navy)}
+.tree summary::-webkit-details-marker{display:none}.tree summary:hover{background:var(--soft)}
+.tree summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.tree details[open] summary::after{transform:rotate(-135deg)}
+.tree ul{list-style:none;margin:0 0 8px 20px;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tree li a{display:flex;align-items:center;min-height:40px;padding:0 8px;color:var(--text);text-decoration:none;font-size:16px;border-radius:8px}
+.tree li a:hover{background:var(--soft)}.tree li a[aria-current]{background:var(--tint);font-weight:600}
+main{padding:0 32px 64px;min-width:0}
+.hero{background:var(--soft);border-radius:24px;margin-top:24px;padding:56px 48px;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center}
+.hero h1{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.01em;margin:0 0 16px}
+.hero p.lead{font-size:20px;line-height:32px;max-width:52ch;margin:0 0 32px}
+.wheel{width:300px;height:300px;border-radius:50%;background:conic-gradient(#FF3B30,#FF9500,#FFCC00,#7ACF3A,#00A86B,#00B8D9,#007AFF,#5856D6,#AF52DE,#FF2D92,#FF3B30);-webkit-mask:radial-gradient(circle,transparent 62px,#000 63px);mask:radial-gradient(circle,transparent 62px,#000 63px);box-shadow:0 0 0 4px var(--navy) inset}
+.search{display:flex;gap:8px;max-width:640px;background:var(--card);border:2px solid var(--navy);border-radius:16px;padding:8px}
+.search label{display:flex;align-items:center;gap:12px;flex:1;padding-left:12px}
+.search input{border:0;background:none;font:inherit;font-size:18px;width:100%;color:var(--text);outline:none;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;border:2px solid transparent;font-weight:500;font-size:15px;letter-spacing:.02em;text-decoration:none;cursor:pointer}
+.btn-p{background:var(--primary);color:var(--on-primary)}.btn-p:hover{background:var(--primary-hover)}
+.btn-s{background:var(--accent);color:var(--on-accent)}.btn-t{background:transparent;border-color:var(--navy);color:var(--navy)}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+section{margin-top:64px}
+h2.h1s{font-size:36px;line-height:44px;font-weight:600;letter-spacing:-.005em;margin:0 0 16px}
+h3{font-size:24px;line-height:32px;font-weight:600;margin:0 0 12px}
+.rule{border:0;border-top:1px solid var(--line);margin:0 0 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:500 15px Poppins,sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pal{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pal .sw{display:flex;height:120px}
+.pal .sw button{flex:1;border:0;cursor:pointer;font:600 12px "Source Sans 3",sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;opacity:1}
+.pal .sw button:hover{flex:1.6}.pal .sw button{transition:flex .2s}
+.pal .info{padding:16px 20px}
+.pal h3{font-size:18px;line-height:26px;margin:0}
+.pal p{margin:0;font-size:15px;color:var(--muted)}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text)}
+.card:hover{border-color:var(--primary)}.card h3{font-size:20px;line-height:28px;margin:8px 0 0}.card p{margin:0;color:var(--muted);font-size:16px;line-height:26px}
+.card .ico{width:56px;height:56px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.article{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;align-items:start}
+.prose{max-width:65ch}.prose h2{font-size:24px;line-height:32px;font-weight:600;margin:40px 0 12px}.prose p{margin:0 0 16px}.prose p.intro{font-size:20px;line-height:32px}
+.crumbs{font-size:15px;color:var(--muted);margin-bottom:8px}
+.media{margin:24px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.media figcaption{font-size:14px;line-height:22px;color:var(--muted);margin-top:8px}
+.pair{display:flex;border-radius:10px;overflow:hidden;height:120px;font:600 14px Poppins,sans-serif}
+.pair div{flex:1;display:grid;place-items:center;color:#fff}
+.toc{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));border-left:2px solid var(--line);padding-left:16px}
+.toc h3{font-size:15px;margin:0 0 8px}.toc a{display:block;padding:6px 0;font-size:15px;line-height:22px;color:var(--text);text-decoration:none}.toc a:hover{color:var(--primary)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--bg);padding:12px 20px;border-radius:12px;font:500 15px Poppins,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{background:var(--foot-bg);color:var(--foot-text);padding:48px 32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{max-width:1296px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;font-size:15px;line-height:24px}
+footer h3{color:#fff;font-size:16px;margin:0 0 8px}footer a{display:block;color:var(--foot-text);padding:4px 0}footer .brand{color:#fff}
+@media (max-width:960px){nav.main,.mini-search{display:none}header.top{padding:0 16px}.shell{grid-template-columns:1fr}aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}main{padding:0 16px 48px}.hero{grid-template-columns:1fr;padding:32px 24px}.hero h1{font-size:40px;line-height:46px}.wheel{width:200px;height:200px;margin:0 auto;-webkit-mask:radial-gradient(circle,transparent 40px,#000 41px);mask:radial-gradient(circle,transparent 40px,#000 41px)}.grid,.topics{grid-template-columns:1fr}.article{grid-template-columns:1fr}.toc{position:static;order:-1}footer .in{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2.5 1.5-2.5H17a4 4 0 004-4A9 9 0 0012 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+<symbol id="wheel" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></symbol>
+<symbol id="harmony" viewBox="0 0 24 24"><circle class="f" cx="9" cy="12" r="6"/><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+<symbol id="brain" viewBox="0 0 24 24"><path class="f" d="M12 4a4 4 0 00-4 4 3.5 3.5 0 00-2 6 3.5 3.5 0 006 4V4z"/><path d="M12 4a4 4 0 014 4 3.5 3.5 0 012 6 3.5 3.5 0 01-6 4M12 4v14"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect class="f" x="3" y="4" width="18" height="12" rx="2"/><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path class="f" d="M14 6l4 4-8 8H6v-4z"/><path d="M14 6l4 4-8 8H6v-4zM16 4l4 4"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#inicio"><span class="dots" aria-hidden="true"><i style="background:#00854A"></i><i style="background:#FFC72C"></i><i style="background:#FF006E"></i></span>Paletaria</a>
+  <nav class="main" aria-label="Principal">
+    <a href="#inicio" aria-current="page">Inicio</a><a href="#paletas">Paletas</a><a href="#teoria">Teoría del color</a><a href="#articulo">Artículo</a>
+  </nav>
+  <label class="mini-search"><svg class="i" style="width:20px;height:20px"><use href="#search"/></svg><input type="search" placeholder="Buscar en la wiki" aria-label="Buscar"></label>
+</header>
+
+<div class="shell">
+<aside class="side" aria-label="Contenidos"><h2>Contenidos</h2>
+<div class="tree">
+<details open><summary><svg class="i"><use href="#palette"/></svg>Paletas de inspiración</summary><ul><li><a href="#paletas">Cálidas</a></li><li><a href="#paletas">Frías</a></li><li><a href="#paletas">Pastel</a></li><li><a href="#paletas">Vibrantes</a></li></ul></details>
+<details open><summary><svg class="i"><use href="#wheel"/></svg>Teoría del color</summary><ul><li><a href="#articulo">Círculo cromático</a></li><li><a href="#articulo" aria-current="page">Colores complementarios</a></li><li><a href="#articulo">Análogos y triádicos</a></li></ul></details>
+<details><summary><svg class="i"><use href="#brain"/></svg>Psicología del color</summary><ul><li><a href="#teoria">Emociones y marcas</a></li></ul></details>
+<details><summary><svg class="i"><use href="#screen"/></svg>Modelos de color</summary><ul><li><a href="#teoria">RGB y HEX</a></li><li><a href="#teoria">CMYK</a></li></ul></details>
+<details><summary><svg class="i"><use href="#tool"/></svg>Herramientas</summary><ul><li><a href="#teoria">Generadores</a></li><li><a href="#teoria">Contraste y accesibilidad</a></li></ul></details>
+</div></aside>
+
+<main id="inicio">
+<div class="hero">
+  <div>
+    <h1>Encuentra la paleta de tu próximo proyecto</h1>
+    <p class="lead">Combinaciones listas para copiar y explicaciones claras de teoría del color para diseñadores gráficos.</p>
+    <form class="search" role="search" onsubmit="return false">
+      <label><svg class="i"><use href="#search"/></svg><input type="search" placeholder="Busca un color, estilo o armonía" aria-label="Buscar"></label>
+      <button class="btn btn-p" type="submit">Buscar</button>
+    </form>
+    <div class="chips"><a class="btn btn-s" href="#paletas">Ver paletas</a><a class="btn btn-t" href="#teoria">Aprender teoría</a></div>
+  </div>
+  <div class="wheel" role="img" aria-label="Círculo cromático"></div>
+</div>
+
+<section id="paletas">
+  <h2 class="h1s">Paletas para inspirarte</h2><hr class="rule">
+  <div class="filters" role="group" aria-label="Filtrar paletas">
+    <button aria-pressed="true" data-f="all">Todas</button><button aria-pressed="false" data-f="calida">Cálidas</button><button aria-pressed="false" data-f="fria">Frías</button><button aria-pressed="false" data-f="pastel">Pastel</button><button aria-pressed="false" data-f="vibrante">Vibrantes</button>
+  </div>
+  <div class="grid" id="pals"></div>
+  <p style="color:var(--muted);font-size:15px;margin-top:16px">Toca un color para copiar su código HEX.</p>
+</section>
+
+<section id="teoria">
+  <h2 class="h1s">Teoría del color</h2><hr class="rule">
+  <div class="topics">
+    <a class="card" href="#articulo"><span class="ico" style="background:var(--soft)"><svg class="i"><use href="#wheel"/></svg></span><h3>Círculo cromático</h3><p>Primarios, secundarios y terciarios en una sola vista.</p></a>
+    <a class="card" href="#articulo"><span class="ico"><svg class="i"><use href="#harmony"/></svg></span><h3>Armonías</h3><p>Complementarios, análogos y triádicos con ejemplos.</p></a>
+    <a class="card" href="#articulo"><span class="ico"><svg class="i"><use href="#brain"/></svg></span><h3>Psicología del color</h3><p>Qué comunica cada color y cómo lo usan las marcas.</p></a>
+  </div>
+</section>
+
+<section id="articulo">
+  <h2 class="h1s">Así se ve un artículo</h2><hr class="rule">
+  <div class="article">
+    <article class="prose">
+      <div class="crumbs">Teoría del color › Armonías › Colores complementarios</div>
+      <h1 style="font-size:36px;line-height:44px;margin:0 0 16px;font-weight:600">Colores complementarios</h1>
+      <p class="intro">Dos colores opuestos en el círculo cromático crean el máximo contraste. Úsalos para dar energía a un diseño sin perder equilibrio.</p>
+      <h2 id="que">Qué son</h2>
+      <p>Son parejas ubicadas a 180° entre sí, como el verde y el magenta. Al combinarlos, cada uno hace ver al otro más intenso.</p>
+      <figure class="media"><div class="pair"><div style="background:#00854A">#00854A</div><div style="background:#85003F">#85003F</div></div><figcaption>Figura 1. Pareja complementaria: verde y magenta. Ilustración propia.</figcaption></figure>
+      <h2 id="como">Cómo usarlos</h2>
+      <p>Elige uno como dominante y deja el otro para detalles, como botones o resaltados. Mantén una proporción cercana a 80/20 para que no compitan.</p>
+      <h2 id="tip">Cuida el contraste</h2>
+      <p>Dos tonos muy saturados juntos cansan la vista. Revisa que el texto cumpla al menos una relación de contraste de 4.5:1.</p>
+    </article>
+    <nav class="toc" aria-label="En este artículo"><h3>En este artículo</h3><a href="#que">Qué son</a><a href="#como">Cómo usarlos</a><a href="#tip">Cuida el contraste</a></nav>
+  </div>
+</section>
+</main>
+</div>
+
+<footer><div class="in">
+<div><a class="brand" href="#inicio" style="padding:0">Paletaria</a><p>Proyecto integrador, Programación en Ambiente Web. Universidad del Valle de México.</p></div>
+<div><h3>Mapa del sitio</h3><a href="#paletas">Paletas</a><a href="#teoria">Teoría</a><a href="#articulo">Artículos</a></div>
+<div><h3>Legal</h3><a href="#inicio">Aviso de privacidad</a><a href="#inicio">Términos de uso</a></div>
+<div><h3>Créditos</h3><p>Equipo de desarrollo<br>Recursos con licencia libre</p></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var P=[
+["Atardecer en Veracruz","calida",["#FFC72C","#F7931E","#FF6B35","#C1121F","#4A0D0D"]],
+["Golfo profundo","fria",["#12263F","#1D4E6B","#2A9D8F","#8AD6CC","#E8F6F3"]],
+["Algodón de azúcar","pastel",["#FFD1DC","#FFE5B4","#D4F1C5","#BDE0FE","#E2CFFF"]],
+["Neón urbano","vibrante",["#FF006E","#FB5607","#FFBE0B","#3A86FF","#8338EC"]],
+["Tierra y café","calida",["#3C2A1A","#6B4423","#A47148","#D9B382","#F2E3C6"]],
+["Bosque y niebla","fria",["#0B3D2E","#00854A","#6FBF9B","#C8E6D5","#F5F7F4"]]];
+function ink(h){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#12263F":"#fff"}
+var box=document.getElementById("pals"),toast=document.getElementById("toast"),tt;
+function say(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},1600)}
+function copy(h){try{navigator.clipboard.writeText(h).then(function(){say("Copiado "+h)},function(){say(h)})}catch(e){say(h)}}
+function draw(f){box.innerHTML="";P.forEach(function(p){if(f!=="all"&&p[1]!==f)return;
+var c=document.createElement("div");c.className="pal";
+var s=document.createElement("div");s.className="sw";
+p[2].forEach(function(h){var b=document.createElement("button");b.style.background=h;b.style.color=ink(h);b.textContent=h;b.setAttribute("aria-label","Copiar "+h);b.onclick=function(){copy(h)};s.appendChild(b)});
+var i=document.createElement("div");i.className="info";i.innerHTML="<h3></h3><p></p>";i.firstChild.textContent=p[0];i.lastChild.textContent=p[1].charAt(0).toUpperCase()+p[1].slice(1)+" · "+p[2].length+" colores";
+c.appendChild(s);c.appendChild(i);box.appendChild(c)})}
+draw("all");
+document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");draw(b.dataset.f)}});
+</script>
+</body>
+</html>
